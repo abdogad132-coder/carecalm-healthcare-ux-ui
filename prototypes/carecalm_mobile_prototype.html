@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareCalm — Interactive Patient Mobile App Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Wireframe mode strips visual polish into clean structural grayscale */
+    .wireframe-mode .app-screen {
+      filter: grayscale(100%);
+    }
+    .wireframe-mode .wf-dashed {
+      border-style: dashed !important;
+      border-width: 1.5px !important;
+    }
+    .wireframe-mode .wf-flat {
+      box-shadow: none !important;
+    }
+  </style>
+
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --content: #F8FAFC;
+      --card: #FFFFFF;
+      --sidebar: #FFFFFF;
+      --border: #E2E8F0;
+      --card-border: #E2E8F0;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --placeholder: #94A3B8;
+      --primary: #0D9488;
+      --primary-foreground: #FFFFFF;
+      --secondary: #CCFBF1;
+      --secondary-foreground: #0F766E;
+      --accent: #0D9488;
+      --link: #0F766E;
+      --success: #15803D;
+      --warning: #D97706;
+      --error: #DC2626;
+      --chart-1: #0D9488;
+      --chart-2: #15803D;
+      --chart-3: #0284C7;
+      --chart-4: #64748B;
+    }
+    body { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  </style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Prototype Studio Bar -->
+    <header class="border-b border-[var(--border)] bg-[var(--card)] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm">C</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-semibold leading-tight">CareCalm — Patient Mobile Prototype</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">All 19 Section 6 Screens • Interactive Flows &amp; UX Rationale</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+          <button id="btnHiFi" class="px-2.5 py-1 rounded-md bg-[var(--card)] font-medium text-[var(--foreground)]">Hi-Fi UI</button>
+          <button id="btnLoFi" class="px-2.5 py-1 rounded-md text-[var(--muted-foreground)]">Lo-Fi Wireframe</button>
+        </div>
+        <select id="quickJump" class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+          <optgroup label="Core Flow">
+            <option value="splash">01. Splash Screen</option>
+            <option value="onboarding">02. Onboarding (3 Slides)</option>
+            <option value="auth">03. Login / Sign Up</option>
+            <option value="otp">04. OTP Verification</option>
+            <option value="home" selected>05. Home (Search &amp; Triage)</option>
+            <option value="doctors">06. Doctor Listing + Filters</option>
+            <option value="doctor_profile">07. Doctor Profile</option>
+            <option value="booking">08. Booking &amp; Schedule</option>
+            <option value="confirm">09. Confirmation Screen</option>
+            <option value="tracking">10. Appointment Tracking (Live)</option>
+          </optgroup>
+          <optgroup label="Optional Features">
+            <option value="symptom">11. Symptom Checker (4 Steps)</option>
+            <option value="suggested">12. Suggested Specialists</option>
+            <option value="chat">13. Pre-Visit Consultation Chat</option>
+          </optgroup>
+          <optgroup label="Supporting Screens">
+            <option value="bookings_history">14. Bookings History</option>
+            <option value="notifications">15. Notifications</option>
+            <option value="profile">16. Profile &amp; Family</option>
+            <option value="medical_history">17. Medical History</option>
+            <option value="help">18. Help &amp; Support</option>
+          </optgroup>
+        </select>
+      </div>
+    </header>
+
+    <!-- Studio Workspace -->
+    <div id="studioRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Screen Directory (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Screen Map (Section 6)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Click any screen or navigate interactively inside the phone.</p>
+        </div>
+        <div id="screenNavList" class="space-y-1 text-xs"></div>
+      </aside>
+
+      <!-- Center: Mobile Viewport Frame -->
+      <section class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[390px] bg-[var(--card)] border-2 border-[var(--border)] rounded-[2rem] overflow-hidden shadow-md flex flex-col min-h-[710px] app-screen wf-flat">
+          <!-- Phone Status Bar -->
+          <div class="px-6 pt-3 pb-2 flex items-center justify-between text-xs text-[var(--muted-foreground)] border-b border-[var(--border)]/50">
+            <span class="font-medium tabular-nums">09:41</span>
+            <span class="font-medium text-[var(--foreground)]">CareCalm</span>
+            <span>5G • 94%</span>
+          </div>
+
+          <!-- Dynamic Screen Content -->
+          <div id="phoneViewport" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+          <!-- Bottom Tab Bar (visible on main app screens) -->
+          <nav id="bottomNav" class="border-t border-[var(--border)] bg-[var(--card)] px-2 py-2 grid grid-cols-4 gap-1 text-xs">
+            <button data-nav="home" class="tab-item flex flex-col items-center py-1 rounded-lg font-medium">
+              <span>Home</span>
+            </button>
+            <button data-nav="symptom" class="tab-item flex flex-col items-center py-1 rounded-lg text-[var(--muted-foreground)]">
+              <span>Symptoms</span>
+            </button>
+            <button data-nav="tracking" class="tab-item flex flex-col items-center py-1 rounded-lg text-[var(--muted-foreground)]">
+              <span>Visits</span>
+            </button>
+            <button data-nav="profile" class="tab-item flex flex-col items-center py-1 rounded-lg text-[var(--muted-foreground)]">
+              <span>Profile</span>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Right: UX Rationale & Case Study Inspector -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">UX Rationale</span>
+            <span id="screenCategoryBadge" class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Core Screen</span>
+          </div>
+          <h2 id="rationaleTitle" class="text-base font-semibold">Home — Calm Discovery</h2>
+          <p id="rationaleGoal" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+          <div class="pt-2 border-t border-[var(--border)] space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Key Design Decisions</p>
+            <ul id="rationalePoints" class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4"></ul>
+          </div>
+        </div>
+
+        <!-- Live Prototype State Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Live Session State</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Booking For</p>
+              <p id="statePatient" class="font-medium mt-0.5">Self (Salma)</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Symptom Brief</p>
+              <p id="stateBrief" class="font-medium mt-0.5">Not started</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Selected Doctor</p>
+              <p id="stateDoctor" class="font-medium mt-0.5 truncate">Dr. Nadia El-Sayed</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Selected Slot</p>
+              <p id="stateSlot" class="font-medium mt-0.5">Today, 4:30 PM</p>
+            </div>
+          </div>
+          <button id="btnResetFlow" class="w-full py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--background)] transition-colors">
+            Start Full Flow from Splash Screen
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const doctors = [
+      {
+        id: 'd1',
+        name: 'Dr. Nadia El-Sayed',
+        specialty: 'ENT Specialist',
+        hospital: 'Maadi Care Medical Center',
+        rating: '4.9',
+        reviews: 318,
+        waitMins: 10,
+        fee: '450 EGP',
+        nextSlot: 'Today, 4:30 PM',
+        exp: '14 yrs exp',
+        verified: 'Syndicate Verified • MD ENT',
+        bio: 'Specializes in sinus care, recurring headaches, ear infections, and gentle patient-first consultations.',
+        slots: ['Today, 4:30 PM', 'Today, 5:15 PM', 'Today, 6:00 PM', 'Tomorrow, 11:00 AM']
+      },
+      {
+        id: 'd2',
+        name: 'Dr. Tarek Mansour',
+        specialty: 'Internal Medicine',
+        hospital: 'Zamalek Health Hub',
+        rating: '4.8',
+        reviews: 245,
+        waitMins: 12,
+        fee: '400 EGP',
+        nextSlot: 'Today, 5:00 PM',
+        exp: '18 yrs exp',
+        verified: 'Syndicate Verified • FRCP',
+        bio: 'Comprehensive adult medicine focusing on fatigue, blood pressure, fever triage, and preventive family care.',
+        slots: ['Today, 5:00 PM', 'Today, 6:30 PM', 'Tomorrow, 10:30 AM', 'Tomorrow, 1:00 PM']
+      },
+      {
+        id: 'd3',
+        name: 'Dr. Yasmine Fawzy',
+        specialty: 'Cardiology',
+        hospital: 'New Cairo Heart Institute',
+        rating: '4.9',
+        reviews: 412,
+        waitMins: 15,
+        fee: '600 EGP',
+        nextSlot: 'Tomorrow, 12:00 PM',
+        exp: '16 yrs exp',
+        verified: 'Syndicate Verified • ESC Fellow',
+        bio: 'Preventive cardiology, palpitations assessment, and clear, anxiety-free ECG & blood pressure follow-ups.',
+        slots: ['Tomorrow, 12:00 PM', 'Tomorrow, 2:00 PM', 'Thu, 4:00 PM']
+      },
+      {
+        id: 'd4',
+        name: 'Dr. Omar Abdelrahman',
+        specialty: 'Pediatrics',
+        hospital: 'Heliopolis Family Clinic',
+        rating: '4.9',
+        reviews: 520,
+        waitMins: 8,
+        fee: '380 EGP',
+        nextSlot: 'Today, 4:00 PM',
+        exp: '12 yrs exp',
+        verified: 'Syndicate Verified • Pediatrics',
+        bio: 'Known for zero-stress child checkups, punctual clinic queues, and direct parent follow-up notes.',
+        slots: ['Today, 4:00 PM', 'Today, 5:30 PM', 'Tomorrow, 11:30 AM']
+      }
+    ];
+
+    const screenMeta = {
+      splash: {
+        label: '01. Splash',
+        category: 'Core Screen',
+        title: 'Splash — Trust First Impression',
+        goal: 'Establish a calm, clinical brand tone immediately without cluttered graphics or slow loading.',
+        points: ['Minimal emblem + reassuring tagline ("Calm, verified care").', 'Instant visual cue of clarity and safety.', 'Auto-leads cleanly into Onboarding.'],
+        showNav: false
+      },
+      onboarding: {
+        label: '02. Onboarding',
+        category: 'Core Screen',
+        title: 'Onboarding — Value & Trust Framing',
+        goal: 'Explain the 3 core pillars (Verified Doctors, Calm Symptom Guidance, Live Wait Times) in 3 quick, skippable slides.',
+        points: ['Always provides a Skip button so urgent users are never trapped.', 'Reassures users that Symptom Checker is non-diagnostic.', 'Progress dots communicate brevity.'],
+        showNav: false
+      },
+      auth: {
+        label: '03. Login / Sign Up',
+        category: 'Core Screen',
+        title: 'Low-Friction Phone Auth',
+        goal: 'Minimize form fatigue for stressed patients by using phone number + OTP instead of complex passwords.',
+        points: ['Single input field reduces cognitive friction.', 'Clear privacy reassurance note under CTA.', 'Supports instant guest browsing option if needed.'],
+        showNav: false
+      },
+      otp: {
+        label: '04. OTP Verification',
+        category: 'Core Screen',
+        title: 'OTP Verification — Secure & Fast',
+        goal: 'Confirm patient identity securely for appointment SMS/WhatsApp reminders and medical privacy.',
+        points: ['4 large, high-contrast digit boxes.', 'Clear edit-number link and resend timer.', '1-tap demo auto-fill for usability testing.'],
+        showNav: false
+      },
+      home: {
+        label: '05. Home',
+        category: 'Core Screen',
+        title: 'Home — Dual Path Discovery',
+        goal: 'Serve both user mindsets at once: users who know the specialty (Search) and anxious users who do not (Symptom Checker).',
+        points: ['No noisy promotional banners—protects medical trust.', 'Prominent calm Symptom Checker entry card.', 'Active upcoming appointment shortcut card when booked.'],
+        showNav: true
+      },
+      doctors: {
+        label: '06. Doctor Listing',
+        category: 'Core Screen',
+        title: 'Doctor Listing — Trust & Wait Transparency',
+        goal: 'Let users compare doctors rapidly on the 4 metrics that actually matter: verification, rating, real wait time, and earliest slot.',
+        points: ['Horizontal specialty & wait-time filter chips.', 'Audited "~10 min wait" badge solves broken time-trust.', 'Clean card density prevents decision paralysis.'],
+        showNav: true
+      },
+      doctor_profile: {
+        label: '07. Doctor Profile',
+        category: 'Core Screen',
+        title: 'Doctor Profile — Credibility Before Commitment',
+        goal: 'Build patient confidence before asking them to book by putting syndicate verification, punctuality score, and real reviews above the fold.',
+        points: ['Verified credentials badge + clear consultation fee (no surprises).', 'Punctuality & bedside-manner review highlights.', 'Sticky primary CTA for effortless booking.'],
+        showNav: false
+      },
+      booking: {
+        label: '08. Booking & Schedule',
+        category: 'Core Screen',
+        title: 'Booking Flow & Schedule Selection',
+        goal: 'Complete booking in under 60 seconds, including family member selection and optional 1-tap Pre-Visit Symptom Brief sharing.',
+        points: ['Supports Family Caregivers (Self / Mother / Child).', 'Visual slot chips prevent date-picker confusion.', 'Consent toggle to share symptom summary with the clinic dashboard.'],
+        showNav: false
+      },
+      confirm: {
+        label: '09. Confirmation',
+        category: 'Core Screen',
+        title: 'Confirmation — Reassurance & Next Steps',
+        goal: 'Eliminate post-booking anxiety by summarizing exact time, clinic location, preparation checklist, and what happens next.',
+        points: ['Confirms whether Pre-Visit Brief was synced with the doctor.', 'Clear "Track Live Queue" CTA.', 'Provides preparation tips (e.g., bring previous labs).'],
+        showNav: false
+      },
+      tracking: {
+        label: '10. Live Tracking',
+        category: 'Core Screen',
+        title: 'Appointment Tracking — Live Queue Sync',
+        goal: 'Eliminate blind waiting room stress by syncing real-time queue progress directly from the Clinic Dashboard.',
+        points: ['Shows patients ahead + recommended departure time.', 'Step progress bar (Booked → Brief Reviewed → Almost Ready → In Room).', 'Quick access to clinic directions, reschedule, or pre-visit chat.'],
+        showNav: true
+      },
+      symptom: {
+        label: '11. Symptom Checker',
+        category: 'Optional Feature',
+        title: 'Calm Symptom Checker (4 Progressive Steps)',
+        goal: 'Replace frightening web searches with a structured, empathetic triage flow that recommends the right specialist—never a scary diagnosis.',
+        points: ['Explicit non-diagnostic safety banner on Step 1.', '1 clear question per step reduces cognitive load.', 'Dedicated emergency red-flag check routes urgent cases safely.'],
+        showNav: true
+      },
+      suggested: {
+        label: '12. Suggested Specialists',
+        category: 'Optional Feature',
+        title: 'Guidance & Suggested Specialists Handoff',
+        goal: 'Bridge the gap between guidance and action (solving Ada Health\'s disconnect) with a calm explanation and matched local doctors.',
+        points: ['Calm urgency tier ("Routine Clinic Visit Recommended").', 'Plain-language reason why the specialty fits.', '1-tap "Attach Brief & Book" carries symptoms into the booking flow.'],
+        showNav: true
+      },
+      chat: {
+        label: '13. Pre-Visit Chat',
+        category: 'Optional Feature',
+        title: 'Pre-Visit Quick Consultation Chat',
+        goal: 'Allow quick logistical or pre-visit questions (e.g., "Should I fast before the visit?") without phone-tag anxiety.',
+        points: ['Pre-filled quick-reply pills save typing time.', 'Clear response-time expectation banner.', 'Synced directly with clinic care coordinator.'],
+        showNav: false
+      },
+      bookings_history: {
+        label: '14. Bookings History',
+        category: 'Supporting Screen',
+        title: 'Bookings History — Easy Rebooking',
+        goal: 'Give patients and caregivers a structured timeline of past visits, visit notes, and 1-tap rebooking.',
+        points: ['Clear Upcoming vs Completed tabs.', 'One-tap "Book Follow-Up" saves search effort.', 'Links directly to saved visit summary.'],
+        showNav: true
+      },
+      notifications: {
+        label: '15. Notifications',
+        category: 'Supporting Screen',
+        title: 'Calm Reminders & Queue Alerts',
+        goal: 'Deliver timely, actionable updates (queue movement, doctor reviewed brief, 2-hour reminder) without spam.',
+        points: ['Categorized by actionable priority.', 'Direct deep-link from queue alert to Live Tracking.', 'Zero marketing/promo noise.'],
+        showNav: false
+      },
+      profile: {
+        label: '16. Profile & Family',
+        category: 'Supporting Screen',
+        title: 'Profile & Family Caregiver Hub',
+        goal: 'Empower primary users managing healthcare for both themselves and elderly parents or children.',
+        points: ['Quick switcher for Family Profiles (Salma, Mother - Hoda).', 'Clear links to Medical History, Bookings, Notifications, and Help.', 'Privacy & Data Sharing controls visible.'],
+        showNav: true
+      },
+      medical_history: {
+        label: '17. Medical History',
+        category: 'Supporting Screen',
+        title: 'Medical History Vault',
+        goal: 'Prevent patients from forgetting allergies or current medications under consultation stress.',
+        points: ['Scannable cards for Allergies, Chronic Conditions, and Medications.', 'Toggle to auto-share with booked doctors.', 'Clean structure tailored for older users & caregivers.'],
+        showNav: false
+      },
+      help: {
+        label: '18. Help & Support',
+        category: 'Supporting Screen',
+        title: 'Help, Emergency Guidance & Support',
+        goal: 'Provide immediate clarity for urgent medical emergencies vs app/booking support.',
+        points: ['Prominent Emergency Hotline banner (123 in Egypt) at top.', 'Expandable FAQs about wait times, refunds, and privacy.', 'Direct live support contact button.'],
+        showNav: false
+      }
+    };
+
+    const state = {
+      screen: 'home',
+      onboardSlide: 0,
+      filterSpecialty: 'All',
+      filterFastWait: false,
+      searchQuery: '',
+      selectedDoctorId: 'd1',
+      selectedSlot: 'Today, 4:30 PM',
+      selectedPatient: 'Self (Salma)',
+      visitType: 'In-Clinic',
+      shareBrief: true,
+      symptomStep: 1,
+      symptomArea: 'Head & Sinus',
+      symptomDuration: '2–4 days',
+      symptomSeverity: 'Moderate (disrupts focus)',
+      symptomRedFlag: false,
+      symptomCompleted: false,
+      queuePosition: 2,
+      chatMessages: [
+        { from: 'clinic', text: 'Hello Salma! Dr. Nadia\'s care desk here. We received your booking for Today at 4:30 PM.' },
+        { from: 'patient', text: 'Should I stop taking my nasal spray before the visit?' },
+        { from: 'clinic', text: 'No need to stop—just bring the name or photo of the spray with you. See you soon!' }
+      ]
+    };
+
+    function getSelectedDoctor() {
+      return doctors.find(d => d.id === state.selectedDoctorId) || doctors[0];
+    }
+
+    function updateSessionInspector() {
+      const doc = getSelectedDoctor();
+      document.getElementById('statePatient').textContent = state.selectedPatient;
+      document.getElementById('stateBrief').textContent = state.symptomCompleted
+        ? `${state.symptomArea} (${state.symptomDuration})`
+        : 'Not started';
+      document.getElementById('stateDoctor').textContent = doc.name;
+      document.getElementById('stateSlot').textContent = state.selectedSlot;
+
+      const meta = screenMeta[state.screen];
+      document.getElementById('screenCategoryBadge').textContent = meta.category;
+      document.getElementById('rationaleTitle').textContent = meta.title;
+      document.getElementById('rationaleGoal').textContent = meta.goal;
+      document.getElementById('rationalePoints').innerHTML = meta.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('quickJump').value = state.screen;
+
+      // Update left nav active state
+      const navList = document.getElementById('screenNavList');
+      navList.innerHTML = Object.entries(screenMeta).map(([key, item]) => `
+        <button onclick="go('${key}')" class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between transition-colors ${state.screen === key ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-medium' : 'text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]'}">
+          <span class="truncate">${item.label}</span>
+          <span class="text-xs opacity-75">${item.category === 'Core Screen' ? 'Core' : item.category === 'Optional Feature' ? 'Opt' : 'Sup'}</span>
+        </button>
+      `).join('');
+
+      // Toggle bottom bar
+      const bottomNav = document.getElementById('bottomNav');
+      bottomNav.classList.toggle('hidden', !meta.showNav);
+      bottomNav.querySelectorAll('.tab-item').forEach(btn => {
+        const active = btn.dataset.nav === state.screen ||
+          (btn.dataset.nav === 'home' && state.screen === 'doctors') ||
+          (btn.dataset.nav === 'symptom' && state.screen === 'suggested') ||
+          (btn.dataset.nav === 'tracking' && state.screen === 'bookings_history');
+        btn.className = active
+          ? 'tab-item flex flex-col items-center py-1 rounded-lg font-semibold text-[var(--primary)] bg-[var(--primary)]/10'
+          : 'tab-item flex flex-col items-center py-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+    }
+
+    function go(screen) {
+      state.screen = screen;
+      render();
+    }
+
+    function render() {
+      updateSessionInspector();
+      const vp = document.getElementById('phoneViewport');
+
+      if (state.screen === 'splash') {
+        vp.innerHTML = `
+          <div class="h-full min-h-[580px] flex flex-col items-center justify-between py-12 text-center">
+            <div class="mt-16 space-y-4 flex flex-col items-center">
+              <div class="w-20 h-20 rounded-3xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-3xl font-bold shadow-sm">C</div>
+              <h2 class="text-2xl font-semibold tracking-tight">CareCalm</h2>
+              <p class="text-sm text-[var(--muted-foreground)] max-w-[240px]">Verified doctors, calm symptom guidance, and predictable clinic visits.</p>
+            </div>
+            <div class="w-full space-y-3">
+              <button onclick="go('onboarding')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">Get Started</button>
+              <p class="text-xs text-[var(--muted-foreground)]">Trusted by families • Privacy-first care</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'onboarding') {
+        const slides = [
+          { tag: 'Step 1 of 3', title: 'Find verified doctors without guesswork', body: 'Every specialist profile displays syndicate credentials, audited patient reviews, and real average clinic wait times.' },
+          { tag: 'Step 2 of 3', title: 'Calm guidance when symptoms worry you', body: 'Answer 4 simple questions to understand which specialty fits best—clear, non-diagnostic support without panic.' },
+          { tag: 'Step 3 of 3', title: 'Know your exact turn before you leave', body: 'Live queue tracking syncs directly with the clinic so you spend less time in crowded waiting rooms.' }
+        ];
+        const s = slides[state.onboardSlide];
+        vp.innerHTML = `
+          <div class="min-h-[580px] flex flex-col justify-between py-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[var(--primary)]">${s.tag}</span>
+              <button onclick="go('auth')" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Skip</button>
+            </div>
+            <div class="space-y-5 my-8">
+              <div class="h-44 rounded-2xl bg-[var(--background)] border border-[var(--border)] wf-dashed flex flex-col items-center justify-center p-6 text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-bold text-lg">${state.onboardSlide + 1}</div>
+                <p class="text-xs font-medium text-[var(--muted-foreground)]">Calm Illustration / Trust Visual</p>
+              </div>
+              <div class="space-y-2">
+                <h2 class="text-xl font-semibold leading-snug">${s.title}</h2>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${s.body}</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-center gap-2">
+                ${[0,1,2].map(i => `<span class="h-2 rounded-full transition-all ${i === state.onboardSlide ? 'w-7 bg-[var(--primary)]' : 'w-2 bg-[var(--border)]'}"></span>`).join('')}
+              </div>
+              <button onclick="${state.onboardSlide < 2 ? 'state.onboardSlide++; render()' : "go('auth')"}" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">
+                ${state.onboardSlide < 2 ? 'Continue' : 'Create Account / Sign In'}
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'auth') {
+        vp.innerHTML = `
+          <div class="min-h-[580px] flex flex-col justify-between py-4">
+            <div class="space-y-6">
+              <button onclick="go('onboarding')" class="text-xs text-[var(--muted-foreground)]">← Back</button>
+              <div class="space-y-1.5">
+                <h2 class="text-xl font-semibold">Welcome to CareCalm</h2>
+                <p class="text-sm text-[var(--muted-foreground)]">Enter your mobile number to book and receive live queue reminders.</p>
+              </div>
+              <div class="space-y-3">
+                <label class="block text-xs font-medium">Full Name</label>
+                <input type="text" value="Salma Hassan" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm" />
+                <label class="block text-xs font-medium">Mobile Number (Egypt)</label>
+                <div class="flex gap-2">
+                  <span class="px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">+20</span>
+                  <input type="tel" value="100 245 8890" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm" />
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                Your medical details remain private and are only shared with a doctor when you explicitly toggle consent.
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <button onclick="go('otp')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">Send Verification Code</button>
+              <button onclick="go('home')" class="w-full py-2.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)]">Continue as Guest</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'otp') {
+        vp.innerHTML = `
+          <div class="min-h-[580px] flex flex-col justify-between py-4">
+            <div class="space-y-6">
+              <button onclick="go('auth')" class="text-xs text-[var(--muted-foreground)]">← Edit number</button>
+              <div class="space-y-1.5">
+                <h2 class="text-xl font-semibold">Enter 4-digit code</h2>
+                <p class="text-sm text-[var(--muted-foreground)]">Sent via SMS to <strong>+20 100 245 8890</strong></p>
+              </div>
+              <div class="grid grid-cols-4 gap-3">
+                ${['4','8','2','9'].map(d => `<input type="text" maxlength="1" value="${d}" class="h-14 text-center text-xl font-semibold rounded-xl bg-[var(--background)] border border-[var(--primary)]" />`).join('')}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] text-center">Didn't receive it? <span class="text-[var(--primary)] font-medium">Resend in 0:24</span></p>
+            </div>
+            <button onclick="go('home')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">Verify &amp; Continue</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'home') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs text-[var(--muted-foreground)]">Good morning,</p>
+                <h2 class="text-lg font-semibold">Salma Hassan</h2>
+              </div>
+              <button onclick="go('notifications')" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-medium">
+                Alerts <span class="ml-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">2</span>
+              </button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex gap-2">
+              <input id="homeSearch" type="search" value="${state.searchQuery}" placeholder="Search doctor, specialty, or clinic..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs" />
+              <button onclick="state.searchQuery=document.getElementById('homeSearch').value; go('doctors')" class="px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Find</button>
+            </div>
+
+            <!-- Calm Symptom Checker Hero CTA -->
+            <div class="p-4 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 space-y-2.5 wf-dashed">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--primary)]">Not sure which doctor to see?</span>
+                <span class="text-xs text-[var(--muted-foreground)]">~1 min</span>
+              </div>
+              <p class="text-sm font-semibold leading-snug">Check symptoms calmly &amp; get matched to the right specialist.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Non-diagnostic guidance designed to reduce uncertainty before booking.</p>
+              <button onclick="state.symptomStep=1; go('symptom')" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Start Calm Symptom Check →</button>
+            </div>
+
+            <!-- Active Appointment Mini-Tracker -->
+            <div onclick="go('tracking')" class="cursor-pointer p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2 hover:border-[var(--primary)] transition-colors">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[var(--success)]">● Upcoming Visit • Live Queue</span>
+                <span class="text-[var(--muted-foreground)]">Track →</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold">${getSelectedDoctor().name}</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">${state.selectedSlot} • ${state.queuePosition} ahead</p>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium">~${state.queuePosition * 8}m wait</span>
+              </div>
+            </div>
+
+            <!-- Specialties -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Browse Specialties</h3>
+                <button onclick="state.filterSpecialty='All'; go('doctors')" class="text-xs text-[var(--primary)] font-medium">See all</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${['ENT Specialist','Internal Medicine','Cardiology','Pediatrics'].map(sp => `
+                  <button onclick="state.filterSpecialty='${sp}'; go('doctors')" class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-left hover:border-[var(--primary)] transition-colors">
+                    <p class="font-semibold">${sp}</p>
+                    <p class="text-[var(--muted-foreground)] mt-0.5">Verified clinics</p>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Top Punctual Doctors -->
+            <div class="space-y-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Top Rated &amp; Short Wait</h3>
+              ${doctors.slice(0,2).map(d => `
+                <div onclick="state.selectedDoctorId='${d.id}'; go('doctor_profile')" class="cursor-pointer p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-3 hover:border-[var(--primary)]">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold truncate">${d.name}</p>
+                    <p class="text-xs text-[var(--muted-foreground)]">${d.specialty} • ★ ${d.rating}</p>
+                    <p class="text-xs text-[var(--success)] mt-0.5">Avg wait ~${d.waitMins} min • ${d.nextSlot}</p>
+                  </div>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium shrink-0">View</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'doctors') {
+        const filtered = doctors.filter(d => {
+          const matchSpec = state.filterSpecialty === 'All' || d.specialty === state.filterSpecialty;
+          const matchWait = !state.filterFastWait || d.waitMins <= 12;
+          const q = state.searchQuery.toLowerCase();
+          const matchQ = !q || d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q) || d.hospital.toLowerCase().includes(q);
+          return matchSpec && matchWait && matchQ;
+        });
+
+        vp.innerHTML = `
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <button onclick="go('home')" class="text-xs text-[var(--muted-foreground)]">← Home</button>
+              <h2 class="text-sm font-semibold">Find a Doctor (${filtered.length})</h2>
+              <span class="w-8"></span>
+            </div>
+            <input id="listSearch" type="search" value="${state.searchQuery}" oninput="state.searchQuery=this.value; render()" placeholder="Filter by name or hospital..." class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs" />
+            <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs">
+              ${['All','ENT Specialist','Internal Medicine','Cardiology','Pediatrics'].map(sp => `
+                <button onclick="state.filterSpecialty='${sp}'; render()" class="px-2.5 py-1 rounded-full border shrink-0 ${state.filterSpecialty === sp ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${sp}</button>
+              `).join('')}
+            </div>
+            <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer">
+              <input type="checkbox" ${state.filterFastWait ? 'checked' : ''} onchange="state.filterFastWait=this.checked; render()" class="accent-[var(--primary)]" />
+              Only show short clinic wait times (≤ 12 mins)
+            </label>
+            <div class="space-y-2.5">
+              ${filtered.map(d => `
+                <div onclick="state.selectedDoctorId='${d.id}'; state.selectedSlot='${d.slots[0]}'; go('doctor_profile')" class="cursor-pointer p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2 hover:border-[var(--primary)]">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <p class="text-sm font-semibold">${d.name}</p>
+                      <p class="text-xs text-[var(--muted-foreground)]">${d.specialty} • ${d.hospital}</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium shrink-0">★ ${d.rating}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">✓ Verified</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">~${d.waitMins} min wait</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${d.fee}</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs">
+                    <span class="text-[var(--muted-foreground)]">Next: <strong class="text-[var(--foreground)]">${d.nextSlot}</strong></span>
+                    <span class="text-[var(--primary)] font-medium">Book →</span>
+                  </div>
+                </div>
+              `).join('') || `<p class="text-xs text-center text-[var(--muted-foreground)] py-8">No doctors match this filter.</p>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'doctor_profile') {
+        const d = getSelectedDoctor();
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="go('doctors')" class="text-xs text-[var(--muted-foreground)]">← Doctors</button>
+              <span class="text-xs font-medium text-[var(--success)]">✓ ${d.verified}</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-bold text-lg shrink-0">
+                  ${d.name.split(' ')[1][0]}${d.name.split(' ')[2] ? d.name.split(' ')[2][0] : ''}
+                </div>
+                <div>
+                  <h2 class="text-base font-semibold">${d.name}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">${d.specialty} • ${d.exp}</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">${d.hospital}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs pt-2 border-t border-[var(--border)]">
+                <div><p class="font-semibold">★ ${d.rating}</p><p class="text-[var(--muted-foreground)]">${d.reviews} reviews</p></div>
+                <div><p class="font-semibold text-[var(--success)]">~${d.waitMins} min</p><p class="text-[var(--muted-foreground)]">Avg. wait</p></div>
+                <div><p class="font-semibold">${d.fee}</p><p class="text-[var(--muted-foreground)]">Visit fee</p></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">About &amp; Care Approach</h3>
+              <p class="text-xs text-[var(--foreground)] leading-relaxed">${d.bio}</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Verified Patient Reviews</h3>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1 text-xs">
+                <div class="flex justify-between"><span class="font-medium">Mona K. • Verified Visit</span><span class="text-[var(--success)]">★ 5.0</span></div>
+                <p class="text-[var(--muted-foreground)]">"Saw me right on schedule and already read my symptom notes before I sat down. Very reassuring."</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <button onclick="go('chat')" class="py-3 rounded-xl border border-[var(--border)] text-xs font-medium">Ask Clinic Desk</button>
+              <button onclick="go('booking')" class="py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Select Time Slot</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'booking') {
+        const d = getSelectedDoctor();
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="go('doctor_profile')" class="text-xs text-[var(--muted-foreground)]">← Profile</button>
+              <h2 class="text-sm font-semibold">Book Appointment</h2>
+              <span class="w-8"></span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between text-xs">
+              <div><p class="font-semibold">${d.name}</p><p class="text-[var(--muted-foreground)]">${d.hospital}</p></div>
+              <span class="font-semibold">${d.fee}</span>
+            </div>
+
+            <!-- Booking For -->
+            <div class="space-y-2">
+              <p class="text-xs font-semibold">Who is this visit for?</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${['Self (Salma)','Mother (Hoda)'].map(p => `
+                  <button onclick="state.selectedPatient='${p}'; render()" class="py-2 px-3 rounded-xl border ${state.selectedPatient === p ? 'border-[var(--primary)] bg-[var(--primary)]/10 font-medium' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${p}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Visit Type -->
+            <div class="space-y-2">
+              <p class="text-xs font-semibold">Consultation Type</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${['In-Clinic','Video Consult'].map(t => `
+                  <button onclick="state.visitType='${t}'; render()" class="py-2 px-3 rounded-xl border ${state.visitType === t ? 'border-[var(--primary)] bg-[var(--primary)]/10 font-medium' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${t}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Schedule Slots -->
+            <div class="space-y-2">
+              <p class="text-xs font-semibold">Choose Available Time</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${d.slots.map(s => `
+                  <button onclick="state.selectedSlot='${s}'; render()" class="py-2.5 px-3 rounded-xl border ${state.selectedSlot === s ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium' : 'bg-[var(--background)] border-[var(--border)]'}">${s}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Pre-Visit Symptom Brief Consent -->
+            <label class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 flex items-start gap-2.5 text-xs cursor-pointer">
+              <input type="checkbox" ${state.shareBrief ? 'checked' : ''} onchange="state.shareBrief=this.checked; render()" class="mt-0.5 accent-[var(--primary)]" />
+              <div>
+                <p class="font-semibold">Attach 1-Minute Pre-Visit Brief</p>
+                <p class="text-[var(--muted-foreground)] mt-0.5">
+                  ${state.symptomCompleted ? `Includes: ${state.symptomArea} (${state.symptomDuration}, ${state.symptomSeverity})` : 'Shares basic notes & allergies with the doctor before you arrive.'}
+                </p>
+              </div>
+            </label>
+
+            <button onclick="go('confirm')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">
+              Confirm Booking • ${d.fee}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'confirm') {
+        const d = getSelectedDoctor();
+        vp.innerHTML = `
+          <div class="space-y-4 py-2">
+            <div class="p-5 rounded-2xl bg-[var(--success)]/10 border border-[var(--success)]/30 text-center space-y-2">
+              <div class="w-12 h-12 mx-auto rounded-full bg-[var(--success)] text-[var(--primary-foreground)] flex items-center justify-center text-xl font-bold">✓</div>
+              <h2 class="text-lg font-semibold">You're all set!</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Booking #CC-4921 confirmed. Reminders are scheduled via SMS &amp; App.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 text-xs">
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Doctor</span><span class="font-semibold">${d.name}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Patient</span><span class="font-medium">${state.selectedPatient}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Time</span><span class="font-semibold text-[var(--primary)]">${state.selectedSlot}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Location</span><span class="font-medium">${state.visitType === 'In-Clinic' ? d.hospital : 'CareCalm Secure Video'}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Pre-Visit Brief</span><span class="font-medium text-[var(--success)]">${state.shareBrief ? 'Synced to Clinic Dashboard' : 'Not shared'}</span></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 text-xs">
+              <p class="font-semibold">Calm Prep Checklist</p>
+              <p class="text-[var(--muted-foreground)]">• No fasting required for this routine visit.</p>
+              <p class="text-[var(--muted-foreground)]">• Check Live Queue 30 mins before leaving home.</p>
+            </div>
+
+            <div class="space-y-2">
+              <button onclick="go('tracking')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">Open Live Queue Tracker</button>
+              <button onclick="go('home')" class="w-full py-2.5 rounded-xl border border-[var(--border)] text-xs font-medium">Back to Home</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'tracking') {
+        const d = getSelectedDoctor();
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">Live Appointment Status</h2>
+              <button onclick="go('bookings_history')" class="text-xs text-[var(--primary)] font-medium">Past Visits</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[var(--primary)]">● Live Clinic Sync Active</span>
+                <button onclick="state.queuePosition = state.queuePosition > 0 ? state.queuePosition - 1 : 2; render()" class="underline text-[var(--foreground)]">Simulate Clinic Update</button>
+              </div>
+              <div class="flex items-end justify-between">
+                <div>
+                  <p class="text-2xl font-bold tabular-nums">${state.queuePosition === 0 ? 'Your Turn!' : `${state.queuePosition} Patients Ahead`}</p>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${state.queuePosition === 0 ? 'Please head to Consultation Room 3.' : `Estimated wait ~${state.queuePosition * 8} mins • On schedule`}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium">${state.selectedSlot.split(', ')[1] || '4:30 PM'}</span>
+              </div>
+            </div>
+
+            <!-- Timeline Steps -->
+            <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] flex items-center justify-center font-bold">✓</span><div><p class="font-medium">Appointment Confirmed</p><p class="text-[var(--muted-foreground)]">${d.name} • ${d.hospital}</p></div></div>
+              <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] flex items-center justify-center font-bold">✓</span><div><p class="font-medium">Pre-Visit Brief Reviewed by Doctor</p><p class="text-[var(--muted-foreground)]">Saved ~5 mins of intake questions</p></div></div>
+              <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full ${state.queuePosition === 0 ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'} flex items-center justify-center font-bold">${state.queuePosition === 0 ? '✓' : '3'}</span><div><p class="font-medium">${state.queuePosition === 0 ? 'Ready in Room 3' : 'Preparing Your Turn'}</p><p class="text-[var(--muted-foreground)]">Synced from clinic reception desk</p></div></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="go('chat')" class="py-2.5 rounded-xl border border-[var(--border)] font-medium">Message Clinic</button>
+              <button onclick="go('booking')" class="py-2.5 rounded-xl border border-[var(--border)] font-medium">Reschedule</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'symptom') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="${state.symptomStep > 1 ? 'state.symptomStep--; render()' : "go('home')"}" class="text-xs text-[var(--muted-foreground)]">← Back</button>
+              <span class="text-xs font-medium text-[var(--primary)]">Step ${state.symptomStep} of 4</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full bg-[var(--primary)] transition-all" style="width:${state.symptomStep * 25}%"></div>
+            </div>
+
+            <!-- Calm Non-Diagnostic Safety Banner -->
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">Calm Guidance Only:</strong> This check helps match you with the right specialist and is not a medical diagnosis.
+            </div>
+
+            ${state.symptomStep === 1 ? `
+              <div class="space-y-3">
+                <h2 class="text-base font-semibold">Where are you noticing discomfort?</h2>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  ${['Head & Sinus','Chest & Breathing','Stomach & Digestion','Child Fever / Cold'].map(area => `
+                    <button onclick="state.symptomArea='${area}'; state.symptomStep=2; render()" class="p-3.5 rounded-xl border text-left transition-colors ${state.symptomArea === area ? 'border-[var(--primary)] bg-[var(--primary)]/10 font-medium' : 'border-[var(--border)] bg-[var(--background)]'}">${area}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : state.symptomStep === 2 ? `
+              <div class="space-y-3">
+                <h2 class="text-base font-semibold">How long has "${state.symptomArea}" lasted?</h2>
+                <div class="space-y-2 text-xs">
+                  ${['Less than 24 hours','2–4 days','About 1–2 weeks','More than 2 weeks'].map(dur => `
+                    <button onclick="state.symptomDuration='${dur}'; state.symptomStep=3; render()" class="w-full p-3.5 rounded-xl border text-left ${state.symptomDuration === dur ? 'border-[var(--primary)] bg-[var(--primary)]/10 font-medium' : 'border-[var(--border)] bg-[var(--background)]'}">${dur}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : state.symptomStep === 3 ? `
+              <div class="space-y-3">
+                <h2 class="text-base font-semibold">How much is it affecting your day?</h2>
+                <div class="space-y-2 text-xs">
+                  ${['Mild (noticeable, daily tasks fine)','Moderate (disrupts focus or sleep)','Severe (hard to continue normal activities)'].map(sev => `
+                    <button onclick="state.symptomSeverity='${sev}'; state.symptomStep=4; render()" class="w-full p-3.5 rounded-xl border text-left ${state.symptomSeverity === sev ? 'border-[var(--primary)] bg-[var(--primary)]/10 font-medium' : 'border-[var(--border)] bg-[var(--background)]'}">${sev}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                <h2 class="text-base font-semibold">Quick Safety Check</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Are you experiencing sudden severe chest pain, difficulty breathing, fainting, or sudden weakness?</p>
+                <div class="space-y-2 text-xs">
+                  <button onclick="state.symptomRedFlag=false; state.symptomCompleted=true; go('suggested')" class="w-full p-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">No — Show Calm Specialist Guidance</button>
+                  <button onclick="state.symptomRedFlag=true; state.symptomCompleted=true; go('suggested')" class="w-full p-3.5 rounded-xl border border-[var(--error)] text-[var(--error)] font-medium">Yes — I have one of these urgent signs</button>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'suggested') {
+        const recommendedSpecialty =
+          state.symptomArea.includes('Chest') ? 'Cardiology' :
+          state.symptomArea.includes('Child') ? 'Pediatrics' :
+          state.symptomArea.includes('Stomach') ? 'Internal Medicine' : 'ENT Specialist';
+        const matched = doctors.filter(d => d.specialty === recommendedSpecialty);
+
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="state.symptomStep=1; go('symptom')" class="text-xs text-[var(--muted-foreground)]">← Retake</button>
+              <h2 class="text-sm font-semibold">Recommended Guidance</h2>
+              <span class="w-8"></span>
+            </div>
+
+            ${state.symptomRedFlag ? `
+              <div class="p-4 rounded-2xl bg-[var(--error)]/10 border border-[var(--error)] space-y-2 text-xs">
+                <p class="font-semibold text-[var(--error)]">Urgent Care Recommended</p>
+                <p>Because you reported an emergency warning sign, please call <strong>123 (Ambulance)</strong> or visit the nearest ER immediately instead of waiting for a routine booking.</p>
+                <button onclick="go('help')" class="w-full py-2 rounded-lg bg-[var(--error)] text-[var(--primary-foreground)] font-medium mt-1">View Emergency Contacts</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl bg-[var(--success)]/10 border border-[var(--success)]/30 space-y-1.5 text-xs">
+                <span class="font-semibold text-[var(--success)]">Routine Clinic Visit Recommended</span>
+                <p class="text-sm font-semibold text-[var(--foreground)]">Best Match: ${recommendedSpecialty}</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">For <strong>${state.symptomArea}</strong> lasting <strong>${state.symptomDuration}</strong>, an ${recommendedSpecialty} can evaluate the root cause calmly and prescribe targeted relief.</p>
+              </div>
+            `}
+
+            <div class="space-y-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Verified ${recommendedSpecialty}s Nearby</h3>
+              ${(matched.length ? matched : doctors.slice(0,2)).map(d => `
+                <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 text-xs">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="text-sm font-semibold">${d.name}</p>
+                      <p class="text-[var(--muted-foreground)]">${d.hospital} • ★ ${d.rating}</p>
+                    </div>
+                    <span class="text-[var(--success)] font-medium">~${d.waitMins}m wait</span>
+                  </div>
+                  <button onclick="state.selectedDoctorId='${d.id}'; state.selectedSlot='${d.slots[0]}'; state.shareBrief=true; go('booking')" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
+                    Attach Brief &amp; Book (${d.nextSlot})
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'chat') {
+        const d = getSelectedDoctor();
+        vp.innerHTML = `
+          <div class="min-h-[580px] flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+                <button onclick="go('tracking')" class="text-xs text-[var(--muted-foreground)]">← Back</button>
+                <div class="text-center">
+                  <p class="text-xs font-semibold">${d.name}'s Desk</p>
+                  <p class="text-xs text-[var(--success)]">Usually replies in ~5 mins</p>
+                </div>
+                <span class="w-8"></span>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                ${state.chatMessages.map(m => `
+                  <div class="flex ${m.from === 'patient' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[82%] px-3 py-2 rounded-2xl ${m.from === 'patient' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] border border-[var(--border)]'}">${m.text}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+              <div class="flex gap-1.5 overflow-x-auto text-xs">
+                <button onclick="state.chatMessages.push({from:'patient',text:'Is parking available at the clinic?'}); render()" class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] shrink-0">Parking info?</button>
+                <button onclick="state.chatMessages.push({from:'patient',text:'Running 5 minutes late.'}); render()" class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] shrink-0">Running 5m late</button>
+              </div>
+              <div class="flex gap-2">
+                <input id="chatInput" type="text" placeholder="Type a pre-visit question..." class="flex-1 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs" />
+                <button onclick="const el=document.getElementById('chatInput'); if(el.value.trim()){state.chatMessages.push({from:'patient',text:el.value.trim()}); render();}" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Send</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'bookings_history') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">Bookings History</h2>
+              <button onclick="go('tracking')" class="text-xs text-[var(--primary)] font-medium">Live Visit</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 space-y-1.5">
+                <div class="flex justify-between"><span class="font-semibold text-[var(--primary)]">Upcoming</span><span>${state.selectedSlot}</span></div>
+                <p class="text-sm font-semibold">${getSelectedDoctor().name}</p>
+                <p class="text-[var(--muted-foreground)]">Patient: ${state.selectedPatient} • ${state.visitType}</p>
+                <button onclick="go('tracking')" class="text-[var(--primary)] font-medium pt-1">View Live Queue →</button>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                <div class="flex justify-between"><span class="text-[var(--success)] font-medium">Completed</span><span class="text-[var(--muted-foreground)]">14 Nov 2026</span></div>
+                <p class="text-sm font-semibold">Dr. Tarek Mansour</p>
+                <p class="text-[var(--muted-foreground)]">Internal Medicine • Annual Checkup (Mother - Hoda)</p>
+                <button onclick="state.selectedDoctorId='d2'; go('booking')" class="mt-1 px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium">Book Follow-Up</button>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                <div class="flex justify-between"><span class="text-[var(--success)] font-medium">Completed</span><span class="text-[var(--muted-foreground)]">02 Sep 2026</span></div>
+                <p class="text-sm font-semibold">Dr. Yasmine Fawzy</p>
+                <p class="text-[var(--muted-foreground)]">Cardiology • Routine ECG Follow-Up</p>
+                <button onclick="state.selectedDoctorId='d3'; go('booking')" class="mt-1 px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium">Book Follow-Up</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'notifications') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="go('home')" class="text-xs text-[var(--muted-foreground)]">← Home</button>
+              <h2 class="text-sm font-semibold">Notifications</h2>
+              <span class="w-8"></span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div onclick="go('tracking')" class="cursor-pointer p-3.5 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 space-y-1">
+                <div class="flex justify-between"><span class="font-semibold text-[var(--primary)]">Live Queue Update</span><span class="text-[var(--muted-foreground)]">5m ago</span></div>
+                <p>Only ${state.queuePosition} patients ahead of you with ${getSelectedDoctor().name}. Right on time!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="flex justify-between"><span class="font-semibold">Pre-Visit Brief Received</span><span class="text-[var(--muted-foreground)]">40m ago</span></div>
+                <p class="text-[var(--muted-foreground)]">Dr. Nadia's clinic desk confirmed your symptom summary is attached to your file.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="flex justify-between"><span class="font-semibold">Appointment Reminder</span><span class="text-[var(--muted-foreground)]">Yesterday</span></div>
+                <p class="text-[var(--muted-foreground)]">Reminder: You have a visit scheduled for Today at 4:30 PM at Maadi Care.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'profile') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="w-12 h-12 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold">SH</div>
+              <div>
+                <h2 class="text-base font-semibold">Salma Hassan</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">+20 100 245 8890 • Cairo</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Family Profiles</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30">
+                  <p class="font-semibold">Salma (Self)</p>
+                  <p class="text-[var(--muted-foreground)]">Age 29 • Blood O+</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                  <p class="font-semibold">Hoda (Mother)</p>
+                  <p class="text-[var(--muted-foreground)]">Age 62 • Blood A+</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <button onclick="go('medical_history')" class="w-full p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center font-medium"><span>Medical History &amp; Allergies</span><span>→</span></button>
+              <button onclick="go('bookings_history')" class="w-full p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center font-medium"><span>Bookings History</span><span>→</span></button>
+              <button onclick="go('notifications')" class="w-full p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center font-medium"><span>Reminders &amp; Notifications</span><span>→</span></button>
+              <button onclick="go('help')" class="w-full p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center font-medium"><span>Help, Emergency &amp; Support</span><span>→</span></button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'medical_history') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="go('profile')" class="text-xs text-[var(--muted-foreground)]">← Profile</button>
+              <h2 class="text-sm font-semibold">Medical History</h2>
+              <span class="w-8"></span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <p class="font-semibold text-[var(--warning)]">Allergies</p>
+                <p>Penicillin (mild rash) • Seasonal pollen</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <p class="font-semibold">Current Medications</p>
+                <p class="text-[var(--muted-foreground)]">Vitamin D3 (1000 IU daily) • Saline nasal spray as needed</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <p class="font-semibold">Recent Lab Files</p>
+                <p class="text-[var(--muted-foreground)]">CBC Blood Panel — Oct 2026 (Normal)</p>
+              </div>
+              <p class="text-[var(--muted-foreground)] pt-1">This summary only attaches to a visit when you enable "Pre-Visit Brief" during booking.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === 'help') {
+        vp.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="go('profile')" class="text-xs text-[var(--muted-foreground)]">← Profile</button>
+              <h2 class="text-sm font-semibold">Help &amp; Support</h2>
+              <span class="w-8"></span>
+            </div>
+            <div class="p-4 rounded-2xl bg-[var(--error)]/10 border border-[var(--error)] space-y-1.5 text-xs">
+              <p class="font-semibold text-[var(--error)]">Medical Emergency?</p>
+              <p>CareCalm is for non-urgent appointments. For immediate emergencies in Egypt, call <strong>123 (Ambulance)</strong>.</p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <p class="font-semibold">How are average wait times calculated?</p>
+                <p class="text-[var(--muted-foreground)]">Wait times are averaged from verified check-in timestamps synced from each clinic over the past 30 days.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <p class="font-semibold">Can I cancel or reschedule for free?</p>
+                <p class="text-[var(--muted-foreground)]">Yes, free changes up to 2 hours before your scheduled slot.</p>
+              </div>
+            </div>
+            <button onclick="go('chat')" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Chat with Support Team</button>
+          </div>
+        `;
+      }
+    }
+
+    // Bind controls
+    document.getElementById('quickJump').addEventListener('change', (e) => go(e.target.value));
+    document.getElementById('bottomNav').querySelectorAll('.tab-item').forEach(btn => {
+      btn.addEventListener('click', () => go(btn.dataset.nav));
+    });
+    document.getElementById('btnResetFlow').addEventListener('click', () => {
+      state.onboardSlide = 0;
+      state.symptomStep = 1;
+      go('splash');
+    });
+
+    const studio = document.getElementById('studioRoot');
+    const btnHi = document.getElementById('btnHiFi');
+    const btnLo = document.getElementById('btnLoFi');
+    btnHi.addEventListener('click', () => {
+      studio.classList.remove('wireframe-mode');
+      btnHi.className = 'px-2.5 py-1 rounded-md bg-[var(--card)] font-medium text-[var(--foreground)]';
+      btnLo.className = 'px-2.5 py-1 rounded-md text-[var(--muted-foreground)]';
+    });
+    btnLo.addEventListener('click', () => {
+      studio.classList.add('wireframe-mode');
+      btnLo.className = 'px-2.5 py-1 rounded-md bg-[var(--card)] font-medium text-[var(--foreground)]';
+      btnHi.className = 'px-2.5 py-1 rounded-md text-[var(--muted-foreground)]';
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareCalm — UX Research, Ideation &amp; Usability Testing Board</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --content: #F8FAFC;
+      --card: #FFFFFF;
+      --sidebar: #FFFFFF;
+      --border: #E2E8F0;
+      --card-border: #E2E8F0;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --placeholder: #94A3B8;
+      --primary: #0D9488;
+      --primary-foreground: #FFFFFF;
+      --secondary: #CCFBF1;
+      --secondary-foreground: #0F766E;
+      --accent: #0D9488;
+      --link: #0F766E;
+      --success: #15803D;
+      --warning: #D97706;
+      --error: #DC2626;
+      --chart-1: #0D9488;
+      --chart-2: #15803D;
+      --chart-3: #0284C7;
+      --chart-4: #64748B;
+    }
+    body { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  </style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm">UX</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-semibold leading-tight">CareCalm — UX Research &amp; Ideation Board</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Persona Builder • Crazy 8 Sketches • Figma-Ready SVG Flow • Usability Scorecard</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs overflow-x-auto">
+        <button data-tab="persona" class="ux-tab px-3 py-1.5 rounded-lg bg-[var(--card)] font-medium text-[var(--foreground)] shadow-sm shrink-0">Persona Builder</button>
+        <button data-tab="crazy8" class="ux-tab px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">Crazy 8 Sketches</button>
+        <button data-tab="flow" class="ux-tab px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">User Flow (SVG)</button>
+        <button data-tab="testing" class="ux-tab px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">Usability Testing</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- TAB 1: EDITABLE PERSONA VALIDATION CARD -->
+    <section id="tab-persona" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold">Primary Persona Card (Validate From Your Real Interviews)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Edit any field on the left with real data from your 3–5 interviews; the live Case Study card updates instantly on the right.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs bg-[var(--warning)]/15 text-[var(--warning)] font-medium">Section 13 Compliant: Update with real findings</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Editor Form -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 text-xs">
+          <p class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Edit Research Data</p>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Persona Name &amp; Age</label>
+            <input id="inName" value="Salma Hassan, 29" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Role &amp; Context</label>
+            <input id="inRole" value="Marketing Coordinator • Primary Caregiver for Mother (62)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Real Interview Quote</label>
+            <textarea id="inQuote" rows="2" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">"I book a 6 PM slot for my mom and we still sit in a crowded clinic for over an hour—and googling symptoms only makes me panic."</textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Top 3 Goals (one per line)</label>
+            <textarea id="inGoals" rows="3" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">Identify the right specialist quickly without panic
+Trust doctor reviews and know real clinic waiting time
+Manage both personal and mother's appointments easily</textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Top 3 Pain Points (one per line)</label>
+            <textarea id="inPains" rows="3" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">Unpredictable waiting rooms despite confirmed bookings
+Noisy medical apps full of promo banners
+Forgetting medication details when stressed with the doctor</textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[var(--muted-foreground)]">Validation Evidence (Interview / Survey count)</label>
+            <input id="inEvidence" value="Validated via [X] Interviews & [Y] Survey Responses" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+        </div>
+
+        <!-- Presentation Persona Card -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-lg">SH</div>
+              <div>
+                <h3 id="outName" class="text-xl font-semibold">Salma Hassan, 29</h3>
+                <p id="outRole" class="text-xs text-[var(--muted-foreground)] mt-0.5">Marketing Coordinator • Primary Caregiver for Mother (62)</p>
+              </div>
+            </div>
+            <span id="outEvidence" class="px-2.5 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-medium">Validated via [X] Interviews &amp; [Y] Survey Responses</span>
+          </div>
+
+          <blockquote id="outQuote" class="p-4 rounded-xl bg-[var(--primary)]/10 border-l-4 border-[var(--primary)] text-sm italic leading-relaxed">
+            "I book a 6 PM slot for my mom and we still sit in a crowded clinic for over an hour—and googling symptoms only makes me panic."
+          </blockquote>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <p class="font-semibold text-[var(--success)] uppercase tracking-wider">Goals &amp; Needs</p>
+              <ul id="outGoals" class="space-y-1.5 list-disc pl-4 leading-relaxed"></ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <p class="font-semibold text-[var(--warning)] uppercase tracking-wider">Frustrations &amp; Pain Points</p>
+              <ul id="outPains" class="space-y-1.5 list-disc pl-4 leading-relaxed"></ul>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-xs pt-2 border-t border-[var(--border)]">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Tech Comfort</p>
+              <p class="font-semibold mt-0.5">High (Mobile-First)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Primary Trigger</p>
+              <p class="font-semibold mt-0.5">New non-urgent symptom</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <p class="text-[var(--muted-foreground)]">Key Trust Signal</p>
+              <p class="font-semibold mt-0.5">Verified + Short Wait</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRAZY 8 SKETCH IDEATION BOARD -->
+    <section id="tab-crazy8" class="hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-semibold">Ideate — Crazy 8 Rapid Exploration Board</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">8 focused wireframe concepts explored before selecting the final calm, low-anxiety layout. Highlighted cards indicate concepts chosen for High-Fi UI.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs" id="crazy8Grid"></div>
+    </section>
+
+    <!-- TAB 3: FIGMA-READY SVG USER FLOW & SITEMAP -->
+    <section id="tab-flow" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold">End-to-End User Flow Diagram (Figma / FigJam Ready)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Download as a clean vector `.svg` and drag-and-drop straight onto your Figma canvas.</p>
+        </div>
+        <button id="btnDownloadSvg" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">
+          Download User Flow (.svg) for Figma
+        </button>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 overflow-x-auto">
+        <svg id="flowDiagramSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" class="w-full min-w-[880px] h-auto">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="1120" height="380" rx="16" fill="#F8FAFC" />
+          <text x="28" y="36" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0F172A">CareCalm — Core Patient &amp; Clinic Sync User Flow</text>
+
+          <!-- Row 1: Core Flow -->
+          <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+            <rect x="28" y="70" width="130" height="58" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="93" y="96" font-weight="600" fill="#0F172A">1. Splash &amp; Auth</text>
+            <text x="93" y="114" fill="#475569">Phone + OTP</text>
+
+            <line x1="158" y1="99" x2="196" y2="99" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="200" y="70" width="145" height="58" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+            <text x="272" y="96" font-weight="700" fill="#0F172A">2. Home Hub</text>
+            <text x="272" y="114" fill="#0F766E">Search or Triage</text>
+
+            <line x1="345" y1="99" x2="395" y2="99" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="272" y1="128" x2="272" y2="196" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="400" y="70" width="150" height="58" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="475" y="96" font-weight="600" fill="#0F172A">3. Doctor Listing</text>
+            <text x="475" y="114" fill="#475569">Wait Time &amp; Filters</text>
+
+            <line x1="550" y1="99" x2="588" y2="99" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="592" y="70" width="150" height="58" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="667" y="96" font-weight="600" fill="#0F172A">4. Doctor Profile</text>
+            <text x="667" y="114" fill="#475569">Verified + Reviews</text>
+
+            <line x1="742" y1="99" x2="780" y2="99" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="784" y="70" width="148" height="58" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="858" y="96" font-weight="600" fill="#0F172A">5. Slot &amp; Brief</text>
+            <text x="858" y="114" fill="#475569">Self/Family + Consent</text>
+
+            <line x1="932" y1="99" x2="964" y2="99" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="968" y="70" width="128" height="58" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5" />
+            <text x="1032" y="96" font-weight="700" fill="#15803D">6. Confirmed</text>
+            <text x="1032" y="114" fill="#166534">SMS + Prep Tips</text>
+
+            <!-- Row 2: Symptom Branch -->
+            <rect x="190" y="200" width="165" height="62" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+            <text x="272" y="227" font-weight="600" fill="#0F172A">2b. Symptom Checker</text>
+            <text x="272" y="245" fill="#475569">4 Calm Steps + Safety</text>
+
+            <line x1="355" y1="231" x2="395" y2="231" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="272" y1="262" x2="272" y2="300" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="190" y="304" width="165" height="50" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5" />
+            <text x="272" y="327" font-weight="700" fill="#DC2626">Red-Flag ER Alert</text>
+            <text x="272" y="343" fill="#991B1B">Call 123 Immediately</text>
+
+            <rect x="400" y="200" width="150" height="62" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+            <text x="475" y="227" font-weight="600" fill="#0F172A">Suggested Specialty</text>
+            <text x="475" y="245" fill="#0F766E">Attach Brief &amp; Match</text>
+
+            <line x1="475" y1="200" x2="475" y2="132" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- Row 2 Right: Clinic Sync & Live Queue -->
+            <line x1="1032" y1="128" x2="1032" y2="196" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="920" y="200" width="176" height="62" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+            <text x="1008" y="227" font-weight="700" fill="#0F172A">7. Live Queue Tracker</text>
+            <text x="1008" y="245" fill="#0F766E">Patients Ahead + Leave Time</text>
+
+            <line x1="920" y1="231" x2="848" y2="231" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="630" y="200" width="214" height="62" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+            <text x="737" y="227" font-weight="700" fill="#0F172A">Clinic Dashboard Sync</text>
+            <text x="737" y="245" fill="#475569">Doctor Reads Brief + Advances Queue</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE USABILITY TESTING SCORECARD -->
+    <section id="tab-testing" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold">Test — Usability Testing Tracker (3–5 Real Participants)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Log real outcomes while observing participants using the CareCalm prototype; metrics calculate automatically for your final report.</p>
+        </div>
+        <button id="btnAddParticipant" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">+ Add Participant Row</button>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="testKpis"></div>
+
+      <!-- Interactive Log Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Participant</th>
+              <th class="py-2 px-3">T1: Symptom → Specialist</th>
+              <th class="py-2 px-3">T2: Filter Wait ≤12m &amp; Book</th>
+              <th class="py-2 px-3">T3: Live Queue &amp; History</th>
+              <th class="py-2 px-3">Avg. Secs</th>
+              <th class="py-2 pl-3">Key Observation / Issue</th>
+            </tr>
+          </thead>
+          <tbody id="testTableBody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.ux-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        ['persona','crazy8','flow','testing'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
+        });
+        document.querySelectorAll('.ux-tab').forEach(b => {
+          b.className = b === btn
+            ? 'ux-tab px-3 py-1.5 rounded-lg bg-[var(--card)] font-medium text-[var(--foreground)] shadow-sm shrink-0'
+            : 'ux-tab px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0';
+        });
+      });
+    });
+
+    // Persona live sync
+    function syncPersona() {
+      document.getElementById('outName').textContent = document.getElementById('inName').value;
+      document.getElementById('outRole').textContent = document.getElementById('inRole').value;
+      document.getElementById('outQuote').textContent = document.getElementById('inQuote').value;
+      document.getElementById('outEvidence').textContent = document.getElementById('inEvidence').value;
+
+      const goals = document.getElementById('inGoals').value.split('\n').filter(Boolean);
+      const pains = document.getElementById('inPains').value.split('\n').filter(Boolean);
+      document.getElementById('outGoals').innerHTML = goals.map(g => `<li>${g}</li>`).join('');
+      document.getElementById('outPains').innerHTML = pains.map(p => `<li>${p}</li>`).join('');
+    }
+    ['inName','inRole','inQuote','inGoals','inPains','inEvidence'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncPersona);
+    });
+    syncPersona();
+
+    // Crazy 8 Ideation Grid
+    const crazy8Ideas = [
+      { n: 1, title: 'Dual-Path Calm Home', picked: true, note: 'Top search for known specialty + calm Symptom Checker card right below. Eliminates ad noise.' },
+      { n: 2, title: 'Chatbot-Only Home', picked: false, note: 'Rejected: slows down repeat users who already know which doctor they want to book.' },
+      { n: 3, title: '1-Question Progressive Triage', picked: true, note: 'Breaks symptoms into 4 calm steps with non-diagnostic banner to avoid cognitive overload.' },
+      { n: 4, title: 'Long Medical Intake Form', picked: false, note: 'Rejected: felt intimidating and clinical during anxious moments.' },
+      { n: 5, title: 'Wait-Time Badge on Doctor Card', picked: true, note: 'Shows audited "~10m wait" + Verified badge right on the listing card.' },
+      { n: 6, title: 'Map-First Clinic Discovery', picked: false, note: 'Useful as secondary filter, but users prioritized doctor trust over pure proximity.' },
+      { n: 7, title: '1-Tap Pre-Visit Brief Toggle', picked: true, note: 'Sends symptom summary + allergies privately to Clinic Dashboard at booking confirmation.' },
+      { n: 8, title: 'Live Queue Countdown Tracker', picked: true, note: 'Syncs with clinic reception ("2 patients ahead") so patients leave home on time.' }
+    ];
+    document.getElementById('crazy8Grid').innerHTML = crazy8Ideas.map(c => `
+      <div class="p-4 rounded-2xl bg-[var(--card)] border ${c.picked ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[var(--muted-foreground)]">Sketch #${c.n}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium ${c.picked ? 'bg-[var(--success)]/15 text-[var(--success)]' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">${c.picked ? 'Selected' : 'Explored'}</span>
+        </div>
+        <div class="h-24 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] p-3 flex flex-col justify-between">
+          <div class="h-2.5 w-2/3 rounded bg-[var(--border)]"></div>
+          <div class="h-8 rounded bg-[var(--card)] border border-[var(--border)]"></div>
+          <div class="flex gap-1.5"><div class="h-2.5 flex-1 rounded bg-[var(--primary)]/30"></div><div class="h-2.5 flex-1 rounded bg-[var(--border)]"></div></div>
+        </div>
+        <p class="font-semibold text-sm">${c.title}</p>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">${c.note}</p>
+      </div>
+    `).join('');
+
+    // Download SVG Flow
+    document.getElementById('btnDownloadSvg').addEventListener('click', () => {
+      const svgEl = document.getElementById('flowDiagramSvg');
+      const serializer = new XMLSerializer();
+      const source = serializer.serializeToString(svgEl);
+      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'carecalm-user-flow-figma.svg';
+      a.click();
+    });
+
+    // Usability Testing Scorecard
+    const participants = [
+      { id: 'P1 (Sample — replace)', t1: 'Pass', t2: 'Pass', t3: 'Pass', secs: 48, note: 'Liked the calm disclaimer; immediately noticed ~10m wait badge.' },
+      { id: 'P2 (Sample — replace)', t1: 'Pass', t2: 'Partial', t3: 'Pass', secs: 64, note: 'Looked for "Mother" family toggle higher up on booking screen.' },
+      { id: 'P3 (Sample — replace)', t1: 'Pass', t2: 'Pass', t3: 'Pass', secs: 41, note: 'Loved the live queue simulation & pre-visit brief checkbox.' }
+    ];
+
+    function renderTesting() {
+      const totalTasks = participants.length * 3;
+      let passCount = 0;
+      let totalSecs = 0;
+      participants.forEach(p => {
+        ['t1','t2','t3'].forEach(k => { if (p[k] === 'Pass') passCount++; });
+        totalSecs += Number(p.secs) || 0;
+      });
+      const rate = totalTasks ? Math.round((passCount / totalTasks) * 100) : 0;
+      const avgSec = participants.length ? Math.round(totalSecs / participants.length) : 0;
+
+      document.getElementById('testKpis').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Participants Logged</p>
+          <p class="text-2xl font-semibold tabular-nums mt-1">${participants.length}</p>
+          <p class="text-xs text-[var(--success)]">Target: 3–5 users (Individual)</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Task Success Rate</p>
+          <p class="text-2xl font-semibold tabular-nums mt-1">${rate}%</p>
+          <p class="text-xs text-[var(--muted-foreground)]">${passCount} of ${totalTasks} tasks passed</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Avg. Booking Time</p>
+          <p class="text-2xl font-semibold tabular-nums mt-1">${avgSec}s</p>
+          <p class="text-xs text-[var(--success)]">Goal: Under 60 seconds</p>
+        </div>
+      `;
+
+      document.getElementById('testTableBody').innerHTML = participants.map((p, idx) => `
+        <tr>
+          <td class="py-2.5 pr-3"><input value="${p.id}" oninput="participants[${idx}].id=this.value" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] w-36" /></td>
+          ${['t1','t2','t3'].map(k => `
+            <td class="py-2.5 px-3">
+              <select onchange="participants[${idx}].${k}=this.value; renderTesting()" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">
+                <option ${p[k]==='Pass'?'selected':''}>Pass</option>
+                <option ${p[k]==='Partial'?'selected':''}>Partial</option>
+                <option ${p[k]==='Fail'?'selected':''}>Fail</option>
+              </select>
+            </td>
+          `).join('')}
+          <td class="py-2.5 px-3"><input type="number" value="${p.secs}" oninput="participants[${idx}].secs=this.value; renderTesting()" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] w-16 tabular-nums" /></td>
+          <td class="py-2.5 pl-3"><input value="${p.note}" oninput="participants[${idx}].note=this.value" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] w-full min-w-[220px]" /></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('btnAddParticipant').addEventListener('click', () => {
+      participants.push({ id: `P${participants.length + 1}`, t1: 'Pass', t2: 'Pass', t3: 'Pass', secs: 50, note: 'Enter observation...' });
+      renderTesting();
+    });
+
+    renderTesting();
+  </script>
+</body>
+</html>

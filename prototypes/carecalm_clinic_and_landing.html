@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareCalm — Clinic Dashboard, Landscape Landing &amp; Design System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --content: #F8FAFC;
+      --card: #FFFFFF;
+      --sidebar: #FFFFFF;
+      --border: #E2E8F0;
+      --card-border: #E2E8F0;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --placeholder: #94A3B8;
+      --primary: #0D9488;
+      --primary-foreground: #FFFFFF;
+      --secondary: #CCFBF1;
+      --secondary-foreground: #0F766E;
+      --accent: #0D9488;
+      --link: #0F766E;
+      --success: #15803D;
+      --warning: #D97706;
+      --error: #DC2626;
+      --chart-1: #0D9488;
+      --chart-2: #15803D;
+      --chart-3: #0284C7;
+      --chart-4: #64748B;
+    }
+    body { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  </style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Global Mode Switcher Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm">C</div>
+        <div>
+          <span class="font-semibold text-base tracking-tight">CareCalm</span>
+          <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] ml-2">Healthcare Ecosystem</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs">
+        <button data-mode="dashboard" class="mode-btn px-3 py-1.5 rounded-lg bg-[var(--card)] font-medium text-[var(--foreground)] shadow-sm">Clinic Dashboard</button>
+        <button data-mode="landing" class="mode-btn px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Landing Page</button>
+        <button data-mode="tokens" class="mode-btn px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Design System</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MODE 1: DOCTOR / CLINIC DASHBOARD (LANDSCAPE) -->
+  <section id="view-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Clinic Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider font-medium text-[var(--primary)]">Clinic Operations • Maadi Care Medical Center</p>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight mt-0.5">Dr. Nadia El-Sayed — ENT Queue &amp; Pre-Visit Briefs</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-lg bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium">● Live Patient Sync ON</span>
+        <button id="btnAdvanceQueue" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">
+          Complete Current &amp; Call Next →
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="clinicKpis"></div>
+
+    <!-- Main Split: Live Queue Table + Selected Patient Symptom Brief -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Live Patient Queue -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">Today's Appointment Queue</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any patient to inspect their synced Pre-Visit Symptom Brief</p>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]" id="queueSummaryLabel">4 scheduled</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Slot</th>
+                <th class="py-2 px-3 font-medium">Patient</th>
+                <th class="py-2 px-3 font-medium">Visit Type</th>
+                <th class="py-2 px-3 font-medium">Status</th>
+                <th class="py-2 pl-3 font-medium text-right">Brief</th>
+              </tr>
+            </thead>
+            <tbody id="clinicQueueBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pre-Visit Symptom Brief Inspector -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4" id="briefInspector"></div>
+    </div>
+
+    <!-- Bottom Row: Slot Availability Manager + Punctuality Trend Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Availability Control -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Today's Slot Availability</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Toggle open slots to immediately update the Patient Mobile App</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="slotGrid"></div>
+      </div>
+
+      <!-- Wait Time Punctuality SVG Chart -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 min-w-0">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-semibold">Clinic Wait-Time Performance (Last 7 Days)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Target threshold: ≤ 12 minutes average wait</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium">96% On-Time Score</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 560 155" class="w-full min-w-[420px] h-40">
+            <line x1="36" y1="68" x2="540" y2="68" stroke="var(--success)" stroke-dasharray="4 4" opacity="0.6" />
+            <text x="4" y="72" fill="var(--success)" font-size="12">12m</text>
+            <line x1="36" y1="125" x2="540" y2="125" stroke="var(--border)" />
+            <!-- Bars -->
+            <g fill="var(--chart-1)">
+              <rect x="58" y="76" width="38" height="49" rx="6" />
+              <rect x="128" y="62" width="38" height="63" rx="6" />
+              <rect x="198" y="82" width="38" height="43" rx="6" />
+              <rect x="268" y="72" width="38" height="53" rx="6" />
+              <rect x="338" y="86" width="38" height="39" rx="6" />
+              <rect x="408" y="78" width="38" height="47" rx="6" />
+              <rect x="478" y="88" width="38" height="37" rx="6" />
+            </g>
+            <g fill="var(--muted-foreground)" font-size="12" text-anchor="middle">
+              <text x="77" y="144">Sat</text>
+              <text x="147" y="144">Sun</text>
+              <text x="217" y="144">Mon</text>
+              <text x="287" y="144">Tue</text>
+              <text x="357" y="144">Wed</text>
+              <text x="427" y="144">Thu</text>
+              <text x="497" y="144">Today</text>
+            </g>
+            <g fill="var(--foreground)" font-size="12" text-anchor="middle" font-weight="600">
+              <text x="77" y="70">11m</text>
+              <text x="147" y="56">14m</text>
+              <text x="217" y="76">9m</text>
+              <text x="287" y="66">12m</text>
+              <text x="357" y="80">8m</text>
+              <text x="427" y="72">10m</text>
+              <text x="497" y="82">8m</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: LANDSCAPE PRODUCT LANDING PAGE -->
+  <section id="view-landing" class="hidden">
+    <!-- Hero -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
+          UX/UI Healthcare Ecosystem • Mobile + Clinic Sync
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">
+          Healthcare booking designed for calm, not guesswork.
+        </h1>
+        <p class="text-base text-[var(--muted-foreground)] leading-relaxed max-w-xl">
+          CareCalm helps patients go from uncertain symptoms to verified, punctual specialists—while giving clinics real-time queue control and 1-minute pre-visit briefs.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchMode('dashboard')" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90">
+            Try Clinic Dashboard Live →
+          </button>
+          <button onclick="switchMode('tokens')" class="px-5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-medium">
+            Explore Design System
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-3 border-t border-[var(--border)] text-xs">
+          <div><p class="text-lg font-semibold tabular-nums">&lt; 60s</p><p class="text-[var(--muted-foreground)]">Avg. booking flow</p></div>
+          <div><p class="text-lg font-semibold tabular-nums">~10 min</p><p class="text-[var(--muted-foreground)]">Audited clinic wait</p></div>
+          <div><p class="text-lg font-semibold tabular-nums">100%</p><p class="text-[var(--muted-foreground)]">Syndicate verified</p></div>
+        </div>
+      </div>
+
+      <!-- Landscape Visual Preview Card -->
+      <div class="lg:col-span-6">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-5 shadow-sm">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <div>
+              <p class="text-xs text-[var(--muted-foreground)]">Closed-Loop Care Experience</p>
+              <p class="text-sm font-semibold">How CareCalm Reduces Anxiety at Every Step</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium">USP Flow</span>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-bold shrink-0">1</span>
+              <div>
+                <p class="font-semibold text-sm">Calm Symptom-to-Specialty Triage</p>
+                <p class="text-[var(--muted-foreground)] mt-0.5">4 gentle questions translate uncertainty into the right specialty—never alarming diagnoses.</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-bold shrink-0">2</span>
+              <div>
+                <p class="font-semibold text-sm">Verified Punctuality &amp; 1-Tap Pre-Visit Brief</p>
+                <p class="text-[var(--muted-foreground)] mt-0.5">See audited wait times before booking and share allergies/symptoms privately with your doctor.</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-bold shrink-0">3</span>
+              <div>
+                <p class="font-semibold text-sm">Real-Time Clinic Queue Tracking</p>
+                <p class="text-[var(--muted-foreground)] mt-0.5">Know exactly how many patients are ahead before leaving home, powered by the Clinic Dashboard.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Stakeholder Section -->
+    <div class="border-t border-[var(--border)] bg-[var(--card)]/40 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">For Patients &amp; Families</span>
+          <h2 class="text-xl font-semibold">Trustworthy care without waiting-room stress</h2>
+          <ul class="space-y-2 text-sm text-[var(--muted-foreground)] list-disc pl-5">
+            <li>Switch seamlessly between your own profile and elderly parents or children.</li>
+            <li>Clear fees, syndicate credentials, and verified visit reviews—zero ad clutter.</li>
+            <li>Built-in emergency escalation whenever red-flag symptoms appear.</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">For Doctors &amp; Clinics</span>
+          <h2 class="text-xl font-semibold">Better prepared visits &amp; smoother patient flow</h2>
+          <ul class="space-y-2 text-sm text-[var(--muted-foreground)] list-disc pl-5">
+            <li>Review a structured 30-second Pre-Visit Brief before the patient enters.</li>
+            <li>Reduce crowded lobbies and no-shows with 1-click Live Queue updates.</li>
+            <li>Earn a Verified Punctuality Badge that increases patient bookings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 3: FIGMA-READY DESIGN SYSTEM SPECIFICATION -->
+  <section id="view-tokens" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <p class="text-xs uppercase tracking-wider font-medium text-[var(--primary)]">Figma Handoff &amp; Case Study Reference</p>
+      <h1 class="text-2xl font-semibold tracking-tight mt-0.5">CareCalm Design System (Trust &amp; Calm Architecture)</h1>
+    </div>
+
+    <!-- Color Roles -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-semibold">1. Semantic Color Roles (Recommended Figma Variables)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="h-12 rounded-lg bg-[var(--primary)]"></div>
+          <p class="font-semibold">Clinical Teal / Primary</p>
+          <p class="text-[var(--muted-foreground)]">Hex: <code>#0D9488</code> • Primary CTAs, progress, active trust states</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="h-12 rounded-lg bg-[var(--success)]"></div>
+          <p class="font-semibold">Verified / On-Time</p>
+          <p class="text-[var(--muted-foreground)]">Hex: <code>#15803D</code> • Verified badges, short wait times, confirmations</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="h-12 rounded-lg bg-[var(--warning)]"></div>
+          <p class="font-semibold">Gentle Caution</p>
+          <p class="text-[var(--muted-foreground)]">Hex: <code>#D97706</code> • Allergies, moderate delays, prep notices</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="h-12 rounded-lg bg-[var(--error)]"></div>
+          <p class="font-semibold">Emergency Red-Flag Only</p>
+          <p class="text-[var(--muted-foreground)]">Hex: <code>#DC2626</code> • Reserved strictly for ER / 123 urgent alerts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography & Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-semibold">2. Typography Scale (Inter / Plus Jakarta Sans)</h2>
+        <div class="space-y-2.5 text-xs divide-y divide-[var(--border)]">
+          <div class="pt-2 flex justify-between items-baseline"><span class="text-2xl font-semibold">Display / H1</span><span class="text-[var(--muted-foreground)]">24–32px • SemiBold • -0.02em</span></div>
+          <div class="pt-2 flex justify-between items-baseline"><span class="text-lg font-semibold">Section Heading / H2</span><span class="text-[var(--muted-foreground)]">18–20px • SemiBold</span></div>
+          <div class="pt-2 flex justify-between items-baseline"><span class="text-sm font-medium">Card Title / Body</span><span class="text-[var(--muted-foreground)]">14–16px • Regular/Medium • 1.5 LH</span></div>
+          <div class="pt-2 flex justify-between items-baseline"><span class="text-xs text-[var(--muted-foreground)]">Metadata / Badges (Min WCAG)</span><span class="text-[var(--muted-foreground)]">12px • Medium • Tabular Nums</span></div>
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-semibold">3. Spacing, Radii &amp; Accessibility Rules</h2>
+        <ul class="space-y-2 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+          <li><strong>8px Spatial Grid:</strong> Mobile margins `16px`, card padding `16px`, section gap `20–24px`.</li>
+          <li><strong>Soft Calm Geometry:</strong> `12px` buttons/inputs, `16px–20px` cards, `999px` filter pills.</li>
+          <li><strong>Touch Targets:</strong> Minimum `44×44px` tap targets for older patients and stressed caregivers.</li>
+          <li><strong>Contrast Target:</strong> Minimum `4.5:1` for body text and `3:1` for interactive outlines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const queueData = [
+      {
+        id: 'p1',
+        slot: '4:00 PM',
+        name: 'Ahmed Kamal',
+        age: 38,
+        type: 'In-Clinic',
+        status: 'In Room',
+        briefReviewed: true,
+        area: 'Ear Fullness',
+        duration: '5 days',
+        severity: 'Mild',
+        allergies: 'None reported',
+        notes: 'Mild muffled hearing in left ear after swimming. No fever.'
+      },
+      {
+        id: 'p2',
+        slot: '4:15 PM',
+        name: 'Nourhan Adel',
+        age: 26,
+        type: 'In-Clinic',
+        status: 'Waiting',
+        briefReviewed: true,
+        area: 'Throat Irritation',
+        duration: '3 days',
+        severity: 'Moderate',
+        allergies: 'Dust mites',
+        notes: 'Dry cough mostly at night, mild hoarseness. No difficulty swallowing.'
+      },
+      {
+        id: 'p3',
+        slot: '4:30 PM',
+        name: 'Salma Hassan',
+        age: 29,
+        type: 'In-Clinic',
+        status: 'Confirmed',
+        briefReviewed: false,
+        area: 'Head & Sinus',
+        duration: '2–4 days',
+        severity: 'Moderate (disrupts focus)',
+        allergies: 'Penicillin (mild rash), Seasonal pollen',
+        notes: 'Synced from CareCalm Mobile App. Using saline spray; no red-flag symptoms.'
+      },
+      {
+        id: 'p4',
+        slot: '5:15 PM',
+        name: 'Hoda Mahmoud',
+        age: 62,
+        type: 'Video Consult',
+        status: 'Confirmed',
+        briefReviewed: false,
+        area: 'Follow-Up Review',
+        duration: '2 weeks',
+        severity: 'Mild',
+        allergies: 'None reported',
+        notes: 'Booked by family caregiver (Salma). Post-medication blood pressure & sinus check.'
+      }
+    ];
+
+    const clinicSlots = [
+      { time: '4:00 PM', open: false, label: 'Booked' },
+      { time: '4:15 PM', open: false, label: 'Booked' },
+      { time: '4:30 PM', open: false, label: 'Booked' },
+      { time: '5:15 PM', open: false, label: 'Booked' },
+      { time: '5:45 PM', open: true, label: 'Open' },
+      { time: '6:15 PM', open: true, label: 'Open' }
+    ];
+
+    let selectedPatientId = 'p3';
+
+    function renderDashboard() {
+      const activeCount = queueData.filter(p => p.status !== 'Completed').length;
+      const reviewedCount = queueData.filter(p => p.briefReviewed).length;
+      const kpis = [
+        { label: 'Remaining Queue', value: `${activeCount} patients`, sub: 'On schedule today' },
+        { label: 'Live Avg. Wait', value: '8 mins', sub: '4 mins faster than target' },
+        { label: 'Pre-Visit Briefs Ready', value: `${reviewedCount} / ${queueData.length}`, sub: 'Avg. 5 min saved/visit' },
+        { label: 'No-Show Rate', value: '2.1%', sub: '↓ 64% via live reminders' }
+      ];
+      document.getElementById('clinicKpis').innerHTML = kpis.map(k => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <p class="text-xs text-[var(--muted-foreground)]">${k.label}</p>
+          <p class="text-xl font-semibold tabular-nums">${k.value}</p>
+          <p class="text-xs text-[var(--success)]">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('queueSummaryLabel').textContent = `${activeCount} active • ${queueData.length - activeCount} completed`;
+
+      document.getElementById('clinicQueueBody').innerHTML = queueData.map(p => {
+        const badgeStyle =
+          p.status === 'In Room' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' :
+          p.status === 'Completed' ? 'bg-[var(--success)]/15 text-[var(--success)]' :
+          p.status === 'Waiting' ? 'bg-[var(--warning)]/15 text-[var(--warning)]' :
+          'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        return `
+          <tr onclick="selectedPatientId='${p.id}'; renderDashboard()" class="cursor-pointer transition-colors ${selectedPatientId === p.id ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--background)]/60'}">
+            <td class="py-3 pr-3 font-medium tabular-nums">${p.slot}</td>
+            <td class="py-3 px-3">
+              <p class="font-semibold">${p.name}</p>
+              <p class="text-[var(--muted-foreground)]">Age ${p.age} • ${p.area}</p>
+            </td>
+            <td class="py-3 px-3">${p.type}</td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full font-medium ${badgeStyle}">${p.status}</span></td>
+            <td class="py-3 pl-3 text-right">${p.briefReviewed ? '<span class="text-[var(--success)] font-medium">✓ Reviewed</span>' : '<span class="text-[var(--primary)] font-medium">Review →</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const sel = queueData.find(p => p.id === selectedPatientId) || queueData[0];
+      document.getElementById('briefInspector').innerHTML = `
+        <div class="flex items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <p class="text-xs font-medium text-[var(--primary)]">Synced Pre-Visit Symptom Brief</p>
+            <h3 class="text-base font-semibold mt-0.5">${sel.name} <span class="text-xs font-normal text-[var(--muted-foreground)]">(Age ${sel.age})</span></h3>
+          </div>
+          <span class="px-2 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs font-medium">${sel.slot}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <p class="text-[var(--muted-foreground)]">Primary Area</p>
+            <p class="font-semibold mt-0.5">${sel.area}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <p class="text-[var(--muted-foreground)]">Duration</p>
+            <p class="font-semibold mt-0.5">${sel.duration}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <p class="text-[var(--muted-foreground)]">Impact / Severity</p>
+            <p class="font-semibold mt-0.5">${sel.severity}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/30">
+            <p class="text-[var(--warning)] font-medium">Allergies</p>
+            <p class="font-semibold mt-0.5">${sel.allergies}</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+          <p class="font-semibold">Patient Context Notes</p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${sel.notes}</p>
+        </div>
+        <button onclick="toggleReviewed('${sel.id}')" class="w-full py-2.5 rounded-xl text-xs font-medium ${sel.briefReviewed ? 'border border-[var(--border)] bg-[var(--background)] text-[var(--success)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+          ${sel.briefReviewed ? '✓ Marked as Reviewed (Patient Notified)' : 'Mark Brief Reviewed & Notify Patient'}
+        </button>
+      `;
+
+      document.getElementById('slotGrid').innerHTML = clinicSlots.map((s, i) => `
+        <button onclick="toggleSlot(${i})" class="p-2.5 rounded-xl border text-left transition-colors ${s.open ? 'bg-[var(--primary)]/10 border-[var(--primary)]/40' : 'bg-[var(--background)] border-[var(--border)] opacity-75'}">
+          <p class="font-semibold tabular-nums">${s.time}</p>
+          <p class="${s.open ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${s.open ? 'Open' : s.label}</p>
+        </button>
+      `).join('');
+    }
+
+    function toggleReviewed(id) {
+      const p = queueData.find(x => x.id === id);
+      if (p) {
+        p.briefReviewed = !p.briefReviewed;
+        renderDashboard();
+      }
+    }
+
+    function toggleSlot(index) {
+      const s = clinicSlots[index];
+      if (s.label === 'Booked') return;
+      s.open = !s.open;
+      s.label = s.open ? 'Open' : 'Blocked';
+      renderDashboard();
+    }
+
+    document.getElementById('btnAdvanceQueue').addEventListener('click', () => {
+      const inRoomIdx = queueData.findIndex(p => p.status === 'In Room');
+      if (inRoomIdx !== -1) {
+        queueData[inRoomIdx].status = 'Completed';
+        const next = queueData.find(p => p.status === 'Waiting' || p.status === 'Confirmed');
+        if (next) {
+          next.status = 'In Room';
+          selectedPatientId = next.id;
+        }
+      } else {
+        queueData.forEach((p, idx) => {
+          p.status = idx === 0 ? 'In Room' : idx === 1 ? 'Waiting' : 'Confirmed';
+        });
+        selectedPatientId = queueData[0].id;
+      }
+      renderDashboard();
+    });
+
+    function switchMode(mode) {
+      ['dashboard', 'landing', 'tokens'].forEach(m => {
+        document.getElementById(`view-${m}`).classList.toggle('hidden', m !== mode);
+      });
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'mode-btn px-3 py-1.5 rounded-lg bg-[var(--card)] font-medium text-[var(--foreground)] shadow-sm'
+          : 'mode-btn px-3 py-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    renderDashboard();
+  </script>
+</body>
+</html>
