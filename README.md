@@ -24,13 +24,15 @@ A complete **Individual UX/UI Case Study Ecosystem** focused on **trust, clarity
 5. بعد الاستيراد، شغّل الإضافة من:
    **Plugins → Development → CareCalm UI/UX Auto-Builder**
 
-### الإضافة هتولّدلك أوتوماتيك جوه Figma:
+### الإضافة (v2.0) هتولّدلك أوتوماتيك جوه Figma:
 - **Local Color Styles** (`CareCalm/Brand/*`, `Surface/*`, `Text/*`, `Semantic/*`)
-- صفحة **`01 — CareCalm Design System`** (الألوان + الكارت الأساسي الموثّق للدكتور)
-- صفحة **`02 — Patient Mobile App (390×844)`** (شاشات Auto Layout قابلة للتعديل بالكامل)
-- صفحة **`03 — Clinic Dashboard & Landscape Landing (1440×900)`** (الداشبورد + صفحة الهبوط العرضية)
+- صفحة **`00 — User Flow & Information Architecture`** (خريطة الـ User Flow + الـ Sitemap كعناصر Vector قابلة للتعديل)
+- صفحة **`01 — CareCalm Design System`** (باليت الألوان + مقياس الخطوط + الكارت الموثّق للدكتور والأزرار)
+- صفحة **`02 — Lo-Fi Wireframes (390×844)`** (6 شاشات Wireframes رمادية مع ملاحظات UX Rationale فوق كل شاشة)
+- صفحة **`03 — Patient Mobile App Hi-Fi (18 Screens)`** (**الـ 18 شاشة كاملة** مع شريط التنقل السفلي و **74 توصيلة Prototype تفاعلية** — اضغط زر **Play ▶** فوق على اليمين وجرّب التطبيق فورًا!)
+- صفحة **`04 — Clinic Dashboard & Landscape Landing (1440×900)`** (الداشبورد الكامل بالرسم البياني + صفحة الهبوط العرضية موصّلة بـ Prototype)
 
-> تقدر كمان تسحب ملف `assets/carecalm-user-flow-figma.svg` مباشرة جوه **Figma** أو **FigJam** كـ Vector Flow قابل للتعديل، وتستورد `figma-plugin/carecalm-tokens.json` في **Tokens Studio**.
+> تقدر كمان تستورد `figma-plugin/carecalm-tokens.json` في **Tokens Studio** أو تستخدم `assets/carecalm-user-flow-figma.svg` كـ SVG منفصل.
 
 ---
 
